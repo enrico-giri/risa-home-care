@@ -1,14 +1,25 @@
-html {
-  scroll-behavior: smooth;
+```css
+/* ==============================
+   001. GLOBAL
+================================ */
+
+* {
+    box-sizing: border-box;
 }
 
-
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     padding: 0;
     margin: 0;
     background-color: #ffffff;
 }
+
+/* ==============================
+   002. NAVBAR
+================================ */
 
 .header-nav {
     display: flex;
@@ -24,7 +35,7 @@ body {
     padding: 10px;
     font-weight: bold;
     text-decoration: none;
-    color: hsl(49, 61%, 91%);    
+    color: hsl(49, 61%, 91%);
 }
 
 nav {
@@ -36,14 +47,13 @@ nav {
     display: flex;
     flex-direction: row;
     justify-content: space-around;
+    align-items: center;
     padding: 0;
     margin: 10px;
     gap: 20px;
     overflow-x: auto;
     white-space: nowrap;
-    -ms-overflow-style: none;
     scrollbar-width: none;
-    
 }
 
 .ul-nav::-webkit-scrollbar {
@@ -52,7 +62,7 @@ nav {
 
 .li-nav {
     list-style-type: none;
-    height: 100%;
+    flex-shrink: 0;
 }
 
 .btn-nav-list {
@@ -60,13 +70,14 @@ nav {
     color: #fdfdfd;
 }
 
-
-/* 002 main-styling */
+/* ==============================
+   003. MAIN HEADER
+================================ */
 
 .judul-web {
     margin: 0;
     padding-top: 2em;
-    font-size: 2em;
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
 }
 
 .header-main {
@@ -78,35 +89,34 @@ nav {
     text-align: center;
 }
 
-/* Ns. */
-
-
 .teks-transisi {
-  display: inline-block;
-  color: #fdfdfd; /* Ganti dengan warna tema Risa Health Care */
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  opacity: 1;
-  transform: translateY(0);
-  margin: 0;
-  background-color: #4f5b31;
-  border-radius: 8px;
-  padding: 5px;
-  font-size: 2rem;
+    display: inline-block;
+    color: #fdfdfd;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    opacity: 1;
+    transform: translateY(0);
+    margin: 0;
+    background-color: #4f5b31;
+    border-radius: 8px;
+    padding: 5px;
+    font-size: clamp(1.2rem, 4vw, 2rem);
 }
 
-/* Kelas bantuan saat teks sedang menghilang */
 .teks-transisi.sembunyi {
-  opacity: 0;
-  transform: translateY(8px);
+    opacity: 0;
+    transform: translateY(8px);
 }
 
-
+/* ==============================
+   004. PROFILE
+================================ */
 
 .container-gambar {
     width: 100%;
 }
 
 .foto-profil {
+    width: 100%;
     max-width: 100%;
     object-fit: cover;
     object-position: center;
@@ -117,15 +127,16 @@ nav {
 }
 
 .identitas {
-    font-size: 1.5em;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
     width: 70vw;
     margin: 0;
 }
 
-/* section */
-/* section konten */
+/* ==============================
+   005. SECTION
+================================ */
+
 .section-child {
-    /* background-color: #ddffea; */
     background-color: #4f9c6d5e;
     border: 2px solid #4f9c6d;
     border-radius: 24px;
@@ -133,66 +144,65 @@ nav {
     padding: 16px;
 }
 
+/* ==============================
+   006. CONTACT BUTTONS
+================================ */
+
 .ul-hubungi {
     display: flex;
     flex-direction: column;
-    align-items: strecth;
-    justify-content: space-around;
+    align-items: stretch;
+    gap: 12px;
     padding: 0;
+    margin: 16px 0;
+    width: 100%;
 }
 
 .li-hubungi {
     list-style-type: none;
+    width: 100%;
 }
 
-.fb {
-    text-decoration: none;
-    background-color: #1877F2;
-    color: #f2f2f2;
-    padding: 8px;
+.fb,
+.wa {
+    display: block;
+    width: 100%;
+    padding-top: 10px;
+    text-align: center;
+    padding-bottom: 10px;
     font-size: 1rem;
     font-weight: bold;
     border-radius: 16px;
     border: 2px solid black;
+    text-decoration: none;
     transition: 200ms ease-in;
+}
+
+.fb {
+    background-color: #1877F2;
+    color: #f2f2f2;
 }
 
 .wa {
     background-color: #25D366;
-    padding: 8px;
-    font-size: 1rem;
-    text-decoration: none;
     color: black;
-    font-weight: bold;
-    border-radius: 16px;
-    border: 2px solid black;
-    transition: 200ms ease-in;
 }
 
 .fb:hover {
-    text-decoration: none;
     background-color: #72afff;
     color: #f2f2f2;
-    padding: 8px;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 16px;
-    border: 2px solid black;
 }
 
 .wa:hover {
     background-color: #65f198;
-    padding: 8px;
-    font-size: 1rem;
-    text-decoration: none;
     color: black;
-    font-weight: bold;
-    border-radius: 16px;
-    border: 2px solid black;
 }
 
+/* ==============================
+   007. SKILLS
+================================ */
+
 .section-child2 {
-    /* background-color: #ddffea; */
     background-color: #c8e09d;
     border: 2px solid #cecfcf;
     border-radius: 24px;
@@ -215,47 +225,39 @@ nav {
 
 .li-keahlian {
     list-style-type: none;
-    height: 3rem;
+    min-height: 3rem;
     align-items: center;
     border-bottom: 1.5px solid lightgray;
     padding: 16px;
-    display:flex;
+    display: flex;
     justify-content: space-between;
+    gap: 12px;
     transition: 200ms;
 }
 
 .li-keahlian:hover {
-    list-style-type: none;
-    height: 3rem;
-    align-items: center;
-    border-bottom: 1.5px solid lightgray;
-    padding: 36px;
-    display:flex;
-    justify-content: space-between;
     background-color: #ffb5b5;
     font-weight: bold;
+    transform: translateY(-2px);
 }
 
 .a-keahlian-tanyakan {
     color: black;
 }
 
-
-
-
-
-/* pelatihan */
-
+/* ==============================
+   008. TRAINING
+================================ */
 
 .ul-pelatihan {
-  background-color: #fff;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: auto;
-  border-radius: 16px;
-  box-shadow: 8px 8px #0612087d;
-  padding: 16px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 8px 8px #0612087d;
+    padding: 16px;
 }
 
 .li-pelatihan {
@@ -267,11 +269,13 @@ nav {
 }
 
 .li-pelatihan:hover {
-    padding: 1.5rem;
+    padding: 1.25rem;
     background-color: #9de2d0;
 }
 
-/* pendidikan */
+/* ==============================
+   009. EDUCATION
+================================ */
 
 .section-child3 {
     border-radius: 24px;
@@ -282,14 +286,11 @@ nav {
     justify-content: space-between;
 }
 
-/* Pendidikan */
-
 .ul-pendidikan {
     padding: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    justify-content: space-between;
+    gap: 16px;
 }
 
 .li-pendidikan {
@@ -299,15 +300,17 @@ nav {
 
 .img-pendidikan {
     width: 80vw;
-    flex-direction: column;
-    align-items: center;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
 }
 
-/* footer */
+/* ==============================
+   010. FOOTER
+================================ */
 
-/* === 003 footer-styling === */
 footer {
-    background-color: rgb(29, 75, 52); /* Senada dengan header-nav */
+    background-color: rgb(29, 75, 52);
     color: hsl(49, 61%, 91%);
     padding: 32px 20px;
     margin-top: 40px;
@@ -318,14 +321,15 @@ footer {
 }
 
 footer h2 {
-    color: #c8e09d; /* Hijau muda dari section-child2 */
+    color: #c8e09d;
     font-size: 1.25rem;
     margin: 12px 0 4px 0;
     border-bottom: 1px solid #4c8e67;
     padding-bottom: 6px;
 }
 
-.p-footer, .p-hubungi-footer {
+.p-footer,
+.p-hubungi-footer {
     margin: 0;
     line-height: 1.6;
     font-size: 0.95rem;
@@ -342,7 +346,8 @@ footer h2 {
     text-decoration: underline;
 }
 
-.ul-layanan-footer, .ul-hubungi-footer {
+.ul-layanan-footer,
+.ul-hubungi-footer {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -351,13 +356,15 @@ footer h2 {
     gap: 10px;
 }
 
-.a-layanan-footer, .a-hubungi-footer {
+.a-layanan-footer,
+.a-hubungi-footer {
     color: #fdfdfd;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 
-.a-layanan-footer:hover, .a-hubungi-footer:hover {
+.a-layanan-footer:hover,
+.a-hubungi-footer:hover {
     color: #c8e09d;
     padding-left: 4px;
 }
@@ -371,11 +378,12 @@ footer h2 {
     color: #e5ff00;
 }
 
-/* media kueris */
+/* ==============================
+   011. DESKTOP RESPONSIVE
+================================ */
 
-/* === 004 RESPONSIVE DESKTOP === */
 @media (min-width: 768px) {
-    /* Navbar sejajar kiri-kanan di layar lebar */
+
     .header-nav {
         flex-direction: row;
         justify-content: space-between;
@@ -388,20 +396,17 @@ footer h2 {
         background-color: transparent;
     }
 
-    /* Batasi lebar konten utama agar tidak terlalu melebar di monitor */
     main {
         max-width: 960px;
         margin: 0 auto;
     }
 
-    /* Rapikan ukuran foto profil di layar besar */
     .foto-profil {
         max-width: 350px;
         margin: 16px auto;
         border-radius: 16px;
     }
 
-    /* Pendidikan berjejer 2 kolom (SMA & STIKES berdampingan) */
     .ul-pendidikan {
         flex-direction: row;
         gap: 24px;
@@ -421,8 +426,8 @@ footer h2 {
         border-radius: 12px;
     }
 
-    /* Footer menyebar ke samping */
     footer {
         padding: 48px 10%;
     }
 }
+```
