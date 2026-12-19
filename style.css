@@ -149,7 +149,7 @@ nav {
     background-color: #1877F2;
     color: #f2f2f2;
     padding: 8px;
-    font-size: 2rem;
+    font-size: 1rem;
     font-weight: bold;
     border-radius: 16px;
     border: 2px solid black;
@@ -159,7 +159,7 @@ nav {
 .wa {
     background-color: #25D366;
     padding: 8px;
-    font-size: 2rem;
+    font-size: 1rem;
     text-decoration: none;
     color: black;
     font-weight: bold;
